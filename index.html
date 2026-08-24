@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Flow — AI Compliance Platform (v2)</title>
+<style>
+  :root {
+    --border: #e2e4ea;
+    --ink: #1f2430;
+    --muted: #5b6070;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Inter, sans-serif;
+    color: var(--ink);
+    background: #F6F7F9;
+    padding: 32px 20px 80px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header h1 { font-size: 26px; margin: 0 0 6px; }
+  header p.sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; max-width: 800px; }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 22px 10px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 2px rgba(20,20,30,0.04);
+  }
+  .card h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 14px; }
+  .diagram-scroll { overflow-x: auto; padding-bottom: 10px; }
+  .diagram-scroll svg { width: 1780px; max-width: none; display: block; margin: 0 auto; }
+  .rationale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rationale .block { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #FCFCFD; }
+  .rationale .block h3 { font-size: 13.5px; margin: 0 0 8px; color: var(--ink); }
+  .rationale .block p { font-size: 13.5px; line-height: 1.55; color: #3c4150; margin: 0; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 26px; }
+  .badge { font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: #fff; }
+  .changelog { font-size: 13px; line-height: 1.7; color: #3c4150; margin: 0; padding-left: 20px; }
+  .ai-note { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 18px; padding: 14px 0 4px; line-height: 1.6; }
+  @media (max-width: 900px) { .rationale { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Task flow: AI Compliance Platform (v2)</h1>
+    <div class="badge-row">
+      <span class="badge">Persona 1: Jamie Voss (marketing)</span>
+      <span class="badge">Persona 2: Elena Cross (legal)</span>
+      <span class="badge">Diagram style: FigJam board (Diagrams — Flows)</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>What changed in this version</h2>
+    <ol class="changelog">
+      <li><strong>The soft finding no longer blocks on Legal.</strong> Primary scenario: the marketer copies the AI's suggestion, fixes the post externally, and re-uploads the file — Legal is not involved in this step.</li>
+      <li><strong>A secondary scenario is now explicit.</strong> The marketer can voluntarily click "Ask Legal" even for a soft finding — for their own peace of mind. This is a separate, dashed, "optional" branch that never blocks publishing.</li>
+      <li><strong>Card shape is visible on the results screen itself</strong> — before the branch by finding type, two mini examples (rounded vs. sharp corners) are shown up front, not only later in the flow.</li>
+      <li><strong>Legal Review's scope is narrowed.</strong> At this step Legal only reviews the finding related to the mandatory disclosure requirement; a voluntary request about wording is shown separately and explicitly marked as non-blocking.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Flow</h2>
+    <div class="diagram-scroll">
+      <svg viewBox="0 0 1780 3380" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs>
+    
+    <marker id="arrowhead-c0" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#8a8f98"/>
+    </marker>
+    <marker id="arrowhead-c1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3FA34D"/>
+    </marker>
+    <marker id="arrowhead-c2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arrowhead-c3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3B82C4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1780" height="3380" fill="#FAFAFB"/>
+  <rect x="1180" y="40" width="380" height="460" rx="12" ry="12" fill="#FCFCFD" stroke="#DADCE1" stroke-width="1.5"/><text x="1200" y="74" font-size="15" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Legend</text><rect x="1200" y="95" width="150" height="46" rx="8" ry="8" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/><text x="1365" y="124" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Screen / process step</text><rect x="1200" y="155" width="150" height="46" rx="8" ry="8" fill="#CFE8FF" stroke="#3B82C4" stroke-width="1.5"/><text x="1365" y="184" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Fixed data / context</text><polygon points="1275.0,215 1350,240.0 1275.0,265 1200,240.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/><text x="1365" y="246" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Condition / decision</text><ellipse cx="1275.0" cy="300.0" rx="75.0" ry="23.0" fill="#CFF6D2" stroke="#3FA34D" stroke-width="2"/><text x="1365" y="306" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Start / end</text><rect x="1200" y="337" width="150" height="46" rx="8" ry="8" fill="#FFB4AC" stroke="#D9534F" stroke-width="2"/><text x="1365" y="359" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Key screen</text><text x="1365" y="375" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">for Legal (audit)</text><rect x="1200" y="395" width="150" height="32" rx="8" ry="8" fill="#EAF2FF" stroke="#7BA7D9" stroke-width="1.5"/><text x="1365" y="416" font-size="12.5" fill="#1f2430" font-family="Inter, sans-serif">Optional action (non-blocking)</text><text x="1200" y="443" font-size="12" font-weight="700" fill="#5b6070" font-family="Inter, sans-serif">Shape ≠ color alone:</text><rect x="1200" y="457" width="150" height="42" rx="18" ry="18" fill="#EAFBEA" stroke="#3FA34D" stroke-width="2"/><rect x="1200" y="457" width="8" height="42" rx="18" fill="#3FA34D"/><text x="1280" y="471.5" text-anchor="middle" font-size="10.6" font-weight="400" fill="#256b34" font-family="Inter, -apple-system, Segoe UI, sans-serif">rounded corners =</text>
+<text x="1280" y="484.5" text-anchor="middle" font-size="10.6" font-weight="400" fill="#256b34" font-family="Inter, -apple-system, Segoe UI, sans-serif">soft recommendation</text><rect x="1365" y="457" width="165" height="42" rx="2" ry="2" fill="#FFF1EF" stroke="#D9534F" stroke-width="2"/><rect x="1365" y="457" width="8" height="42" fill="#D9534F"/><text x="1455" y="471.5" text-anchor="middle" font-size="10.6" font-weight="400" fill="#a83a33" font-family="Inter, -apple-system, Segoe UI, sans-serif">sharp corners =</text>
+<text x="1455" y="484.5" text-anchor="middle" font-size="10.6" font-weight="400" fill="#a83a33" font-family="Inter, -apple-system, Segoe UI, sans-serif">hard stop</text><ellipse cx="550.0" cy="195.0" rx="170.0" ry="55.0" fill="#CFF6D2" stroke="#3FA34D" stroke-width="2"/>
+<text x="550.0" y="178.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">1. Post submission</text>
+<text x="550.0" y="195.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Marketing manager uploads the post</text>
+<text x="550.0" y="212.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">2 days before the publish deadline</text><rect x="760" y="140" width="340" height="110" rx="10" ry="10" fill="#CFE8FF" stroke="#3B82C4" stroke-width="1.5"/>
+<text x="930.0" y="170.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Fixed submission fields</text>
+<text x="930.0" y="186.8" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Region — Germany (EU)</text>
+<text x="930.0" y="203.2" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Channel — Instagram</text>
+<text x="930.0" y="219.8" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Product — Hydro-Serum</text><path d="M 550 250 L 550 310" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><rect x="380.0" y="310" width="340" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="550.0" y="340.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">2. Parallel AI scan</text>
+<text x="550.0" y="356.8" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Claim substantiation, mandatory</text>
+<text x="550.0" y="373.2" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">disclosures, and brand risk are</text>
+<text x="550.0" y="389.8" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">checked simultaneously, not in sequence</text><path d="M 550 420 L 550 480" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><polygon points="550.0,480 720.0,550.0 550.0,620 380.0,550.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/>
+<text x="550.0" y="550.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Issues detected?</text><ellipse cx="990.0" cy="550.0" rx="150.0" ry="50.0" fill="#CFF6D2" stroke="#3FA34D" stroke-width="2"/>
+<text x="990.0" y="533.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Auto-approved</text>
+<text x="990.0" y="550.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Low risk — the post is immediately</text>
+<text x="990.0" y="567.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">ready to publish</text><path d="M 720.0 550.0 L 840.0 550" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><rect x="759.0" y="527.0" width="32.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="775.0" y="542.0" text-anchor="middle" font-size="12" font-weight="600" fill="#8a8f98" font-family="Inter, sans-serif">No</text><path d="M 550 620 L 550 680" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="566.0" y="639.0" width="32.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="572" y="654.0" text-anchor="start" font-size="12" font-weight="600" fill="#3FA34D" font-family="Inter, sans-serif">Yes</text><rect x="380.0" y="680" width="340" height="250" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/><text x="550" y="704.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">3. Results screen</text><text x="550" y="727.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Both findings are shown at once</text>
+<text x="550" y="742.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">on screen — card shape signals the</text>
+<text x="550" y="757.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">violation type before reading the text</text><rect x="398.0" y="800" width="145" height="105" rx="20" ry="20" fill="#EAFBEA" stroke="#3FA34D" stroke-width="2"/><rect x="398.0" y="800" width="7" height="105" rx="20" fill="#3FA34D"/><text x="476.5" y="830.8" text-anchor="middle" font-size="11.2" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">Soft recommendation</text>
+<text x="476.5" y="845.2" text-anchor="middle" font-size="11.2" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif"></text>
+<text x="476.5" y="859.8" text-anchor="middle" font-size="11.2" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">rounded corners</text>
+<text x="476.5" y="874.2" text-anchor="middle" font-size="11.2" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">+ green bar</text><rect x="557.0" y="800" width="145" height="105" rx="2" ry="2" fill="#FFF1EF" stroke="#D9534F" stroke-width="2"/><rect x="557.0" y="800" width="7" height="105" rx="0" fill="#D9534F"/><text x="635.5" y="830.8" text-anchor="middle" font-size="11.2" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">Hard stop</text>
+<text x="635.5" y="845.2" text-anchor="middle" font-size="11.2" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif"></text>
+<text x="635.5" y="859.8" text-anchor="middle" font-size="11.2" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">sharp corners</text>
+<text x="635.5" y="874.2" text-anchor="middle" font-size="11.2" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">+ red bar</text><rect x="760" y="680" width="340" height="250" rx="10" ry="10" fill="#CFE8FF" stroke="#3B82C4" stroke-width="1.5"/>
+<text x="930.0" y="763.8" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Findings in this case</text>
+<text x="930.0" y="780.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Substantiation issue (&quot;clinically</text>
+<text x="930.0" y="796.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">proven&quot;) → soft card</text>
+<text x="930.0" y="813.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif"></text>
+<text x="930.0" y="829.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Regulatory requirement (missing</text>
+<text x="930.0" y="846.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">disclosure) → hard card</text><path d="M 550 930 L 550 990" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><polygon points="550.0,990 720.0,1060.0 550.0,1130 380.0,1060.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/>
+<text x="550.0" y="1060.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Finding type?</text><path d="M 420.0 1110 C 300 1150, 320 1170, 330 1190" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="193.2" y="1124.0" width="133.6" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="260" y="1139.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3FA34D" font-family="Inter, sans-serif">soft recommendation</text><path d="M 680.0 1110 C 1000 1150, 980 1170, 970 1190" fill="none" stroke="#D9534F" stroke-width="2" marker-end="url(#arrowhead-c2)"/><rect x="1005.2" y="1124.0" width="69.6" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="1040" y="1139.0" text-anchor="middle" font-size="12" font-weight="600" fill="#D9534F" font-family="Inter, sans-serif">hard stop</text><rect x="140.0" y="1190" width="380" height="190" rx="22" ry="22" fill="#EAFBEA" stroke="#3FA34D" stroke-width="2.2"/><rect x="140.0" y="1190" width="10" height="190" rx="22" fill="#3FA34D"/><text x="338.0" y="1216.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">&quot;Clinically proven&quot; — not substantiated</text><text x="338.0" y="1274.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">AI immediately proposes a ready</text>
+<text x="338.0" y="1290.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">wording: &quot;clinically studied&quot;</text>
+<text x="338.0" y="1307.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif"></text>
+<text x="338.0" y="1323.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Actions: Copy AI suggestion · Ask Legal</text>
+<text x="338.0" y="1340.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">(optional) · Ignore</text><rect x="780.0" y="1190" width="380" height="190" rx="2" ry="2" fill="#FFF1EF" stroke="#D9534F" stroke-width="2.2"/><rect x="780.0" y="1190" width="10" height="190" rx="0" fill="#D9534F"/><text x="978.0" y="1216.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">Missing mandatory disclosure</text><text x="978.0" y="1274.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">The mandatory disclosure required</text>
+<text x="978.0" y="1290.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">for the client&#x27;s region is missing</text>
+<text x="978.0" y="1307.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif"></text>
+<text x="978.0" y="1323.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Actions: Ask Legal only — mandatory</text>
+<text x="978.0" y="1340.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Ignore unavailable, editing locked</text><path d="M 330 1380 L 330 1440" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><path d="M 970 1380 L 970 1440" fill="none" stroke="#D9534F" stroke-width="2" marker-end="url(#arrowhead-c2)"/><rect x="1034.0" y="1399.0" width="69.6" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="1040" y="1414.0" text-anchor="start" font-size="12" font-weight="600" fill="#D9534F" font-family="Inter, sans-serif">mandatory</text><polygon points="330.0,1440 520.0,1505.0 330.0,1570 140.0,1505.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/>
+<text x="330.0" y="1505.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Marketer&#x27;s action?</text><path d="M 190.0 1560 L 190.0 1630" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="132.8" y="1589.0" width="114.4" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="190.0" y="1604.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3FA34D" font-family="Inter, sans-serif">primary scenario</text><path d="M 470.0 1560 C 470.0 1610, 880 1590, 880 1630" fill="none" stroke="#3B82C4" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowhead-c3)"/><rect x="442.0" y="1589.0" width="236.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="560" y="1604.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3B82C4" font-family="Inter, sans-serif">secondary scenario: sends Ask Legal</text><rect x="120.0" y="1630" width="380" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="310.0" y="1665.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Fixes it independently</text>
+<text x="310.0" y="1681.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Copy-pastes the suggestion → edits the post</text>
+<text x="310.0" y="1698.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">externally (Canva/Figma) → re-uploads</text>
+<text x="310.0" y="1714.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Legal is not involved in this</text><rect x="800" y="1630" width="320" height="120" rx="10" ry="10" fill="#EAF2FF" stroke="#7BA7D9" stroke-width="1.5"/>
+<text x="960.0" y="1665.2" text-anchor="middle" font-size="11.6" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Optional Legal consultation</text>
+<text x="960.0" y="1681.8" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Marketer isn&#x27;t sure and voluntarily</text>
+<text x="960.0" y="1698.2" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">sends the wording for review —</text>
+<text x="960.0" y="1714.8" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">for peace of mind; doesn&#x27;t block the post</text><rect x="820.0" y="1630" width="380" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="1010.0" y="1665.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Mandatory escalation</text>
+<text x="1010.0" y="1681.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">The finding automatically enters</text>
+<text x="1010.0" y="1698.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the Legal queue — with no option</text>
+<text x="1010.0" y="1714.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">to self-close or ignore it</text><path d="M 960.0 1750 L 960.0 1810" fill="none" stroke="#3B82C4" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowhead-c3)"/><path d="M 1010.0 1750 L 1010.0 1810" fill="none" stroke="#D9534F" stroke-width="2" marker-end="url(#arrowhead-c2)"/><rect x="380.0" y="1810" width="340" height="160" rx="10" ry="10" fill="#FFB4AC" stroke="#D9534F" stroke-width="2.2"/>
+<text x="550.0" y="1848.8" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">4. Legal Review</text>
+<text x="550.0" y="1865.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Mandatory: missing disclosure</text>
+<text x="550.0" y="1881.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">(requires a decision)</text>
+<text x="550.0" y="1898.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif"></text>
+<text x="550.0" y="1914.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Optional: voluntary request on</text>
+<text x="550.0" y="1931.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">wording (badge, non-blocking)</text><rect x="760" y="1810" width="340" height="160" rx="10" ry="10" fill="#CFE8FF" stroke="#3B82C4" stroke-width="1.5"/>
+<text x="930.0" y="1840.5" text-anchor="middle" font-size="11.6" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Scope of Legal&#x27;s review</text>
+<text x="930.0" y="1857.0" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">At this step Legal reviews only</text>
+<text x="930.0" y="1873.5" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the finding related to the</text>
+<text x="930.0" y="1890.0" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">mandatory disclosure requirement.</text>
+<text x="930.0" y="1906.5" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Voluntary requests about wording</text>
+<text x="930.0" y="1923.0" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">are shown separately and don&#x27;t affect</text>
+<text x="930.0" y="1939.5" text-anchor="middle" font-size="11.6" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the publish block</text><path d="M 550 1970 L 550 2030" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><rect x="380.0" y="2030" width="340" height="150" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="550.0" y="2063.8" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Legal opens the details</text>
+<text x="550.0" y="2080.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Checks whether the mandatory</text>
+<text x="550.0" y="2096.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">disclosure for the region was added</text>
+<text x="550.0" y="2113.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">(Confirm / Reject)</text>
+<text x="550.0" y="2129.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Reviews any voluntary request</text>
+<text x="550.0" y="2146.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">separately — with no effect on status</text><path d="M 550 2180 L 550 2240" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><polygon points="550.0,2240 720.0,2310.0 550.0,2380 380.0,2310.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/>
+<text x="550.0" y="2310.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">Ready to approve?</text><path d="M 420.0 2360 C 310 2400, 320 2420, 330 2440" fill="none" stroke="#D9534F" stroke-width="2" marker-end="url(#arrowhead-c2)"/><rect x="254.0" y="2389.0" width="32.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="270" y="2404.0" text-anchor="middle" font-size="12" font-weight="600" fill="#D9534F" font-family="Inter, sans-serif">No</text><path d="M 680.0 2360 C 990 2400, 980 2420, 970 2440" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="1014.0" y="2389.0" width="32.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="1030" y="2404.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3FA34D" font-family="Inter, sans-serif">Yes</text><rect x="140.0" y="2440" width="380" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="330.0" y="2475.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Legal rejects</text>
+<text x="330.0" y="2491.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Sends a structured comment back</text>
+<text x="330.0" y="2508.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">to the marketer, referencing the</text>
+<text x="330.0" y="2524.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">specific regulatory requirement</text><rect x="780.0" y="2440" width="380" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="970.0" y="2475.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Legal approves</text>
+<text x="970.0" y="2491.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Approve &amp; Send — the disclosure</text>
+<text x="970.0" y="2508.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">was added correctly,</text>
+<text x="970.0" y="2524.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the legal sign-off is logged for audit</text><path d="M 140.0 2500.0 C 90 2500.0, 90 805.0, 380.0 805.0" fill="none" stroke="#D9534F" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowhead-c2)"/><rect x="28" y="1538.0" width="140" height="40" rx="6" ry="6" fill="#ffffff" stroke="#ffffff" stroke-width="0"/><text x="97" y="1546.8" text-anchor="middle" font-size="11" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">sent back for</text>
+<text x="97" y="1561.2" text-anchor="middle" font-size="11" font-weight="600" fill="#D9534F" font-family="Inter, -apple-system, Segoe UI, sans-serif">rework</text><rect x="380.0" y="2650" width="340" height="130" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="550.0" y="2690.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Marketer uploads the corrected file</text>
+<text x="550.0" y="2706.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Both fixes were already applied externally —</text>
+<text x="550.0" y="2723.2" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the platform never edits content directly,</text>
+<text x="550.0" y="2739.8" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">it only re-checks the result</text><path d="M 160.0 1750 C 195 1790, 195 2715.0, 380.0 2715.0" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="133" y="2178.0" width="150" height="40" rx="6" ry="6" fill="#ffffff" stroke="#ffffff" stroke-width="0"/><text x="208" y="2187.0" text-anchor="middle" font-size="10.6" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">doesn&#x27;t wait for Legal —</text>
+<text x="208" y="2201.0" text-anchor="middle" font-size="10.6" font-weight="600" fill="#3FA34D" font-family="Inter, -apple-system, Segoe UI, sans-serif">resolved right away</text><path d="M 970.0 2560 L 970.0 2715.0 L 720.0 2715.0" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><path d="M 550 2780 L 550 2840" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><rect x="380.0" y="2840" width="340" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#33363d" stroke-width="1.5"/>
+<text x="550.0" y="2878.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">5. Repeat AI scan</text>
+<text x="550.0" y="2895.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">The updated file goes through</text>
+<text x="550.0" y="2911.5" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">the same review process again</text><path d="M 550 2950 L 550 3010" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrowhead-c0)"/><polygon points="550.0,3010 720.0,3080.0 550.0,3150 380.0,3080.0" fill="#FFE29A" stroke="#E8A93B" stroke-width="1.5"/>
+<text x="550.0" y="3071.8" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">New issues</text>
+<text x="550.0" y="3088.2" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2430" font-family="Inter, -apple-system, Segoe UI, sans-serif">found?</text><path d="M 720.0 3080.0 C 1630 3080.0, 1630 805.0, 720.0 805.0" fill="none" stroke="#D9534F" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowhead-c2)"/><rect x="1492.8" y="1869.0" width="274.4" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="1630" y="1884.0" text-anchor="middle" font-size="12" font-weight="600" fill="#D9534F" font-family="Inter, sans-serif">new findings — back to the results screen</text><path d="M 550 3150 L 550 3210" fill="none" stroke="#3FA34D" stroke-width="2" marker-end="url(#arrowhead-c1)"/><rect x="574.0" y="3169.0" width="44.0" height="20" rx="5" fill="#ffffff" opacity="0.94"/><text x="580" y="3184.0" text-anchor="start" font-size="12" font-weight="600" fill="#3FA34D" font-family="Inter, sans-serif">Clean</text><ellipse cx="550.0" cy="3265.0" rx="170.0" ry="55.0" fill="#CFF6D2" stroke="#3FA34D" stroke-width="2"/>
+<text x="550.0" y="3256.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2430" font-family="Inter, sans-serif">Post ready to publish</text>
+<text x="550.0" y="3273.5" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1f2430" font-family="Inter, sans-serif">Confirm &amp; Publish</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Rationale (short)</h2>
+    <div class="rationale">
+      <div class="block">
+        <h3>Biggest tradeoff</h3>
+        <p>The platform never edits content inline: the marketer always goes out to Canva/Figma and re-uploads the file. This slows the loop down, but keeps a single source of truth for AI scanning and audit — and lets the system draw a clean line between what needs Legal and what doesn't.</p>
+      </div>
+      <div class="block">
+        <h3>What was left out</h3>
+        <p>Redlining/diffing between file versions and multi-reviewer scenarios (several lawyers at once) were rejected as too much for the scope of this exercise. Analytics or reporting on voluntary consult requests were also out of scope.</p>
+      </div>
+      <div class="block">
+        <h3>Hypothesis to test</h3>
+        <p>Whether the marketer can tell from card shape alone on the results screen — before reading any text — that the soft finding can be closed independently while the hard one cannot, and whether they use the "ask Legal anyway" option when unsure.</p>
+      </div>
+    </div>
+    <div class="ai-note">AI tools were used for competitive research, pattern analysis (IntelligenceBank, Luthor, Warrant, Lawxy, Puntt), and early flow mockups; structural design decisions (soft/hard differentiation, Legal's review scope, navigation architecture) were made independently.</div>
+  </div>
+</div>
+</body>
+</html>
